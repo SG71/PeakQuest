@@ -1,0 +1,955 @@
+openapi: 3.0.3
+info:
+  title: Trekking Management API
+  description: OpenAPI documentation for the trekking management application.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+    description: Local Flask API
+tags:
+  - name: Admin
+  - name: Staff
+  - name: User
+  - name: Authentication
+paths:
+  /admin/dashboard:
+    get:
+      tags: [Admin]
+      summary: Get the admin dashboard
+      operationId: getAdminDashboard
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dashboard data returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/login:
+    post:
+      tags: [Authentication]
+      summary: Log in as an admin
+      operationId: adminLogin
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/TokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/logout:
+    post:
+      tags: [Authentication]
+      summary: Log out an admin
+      description: Requires a refresh token as a bearer token.
+      operationId: adminLogout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Admin logged out
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /admin/treks/approve:
+    patch:
+      tags: [Admin]
+      summary: Approve or reject a trek
+      operationId: approveTrek
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Trek approval updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /admin/bookings/list:
+    get:
+      tags: [Admin]
+      summary: List bookings
+      operationId: listAdminBookings
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Booking list returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/reports:
+    get:
+      tags: [Admin]
+      summary: Get admin reports
+      operationId: getAdminReports
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Report data returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/reports/monthly:
+    post:
+      tags: [Admin]
+      summary: Generate a monthly report
+      operationId: generateMonthlyReport
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Monthly report generated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/search:
+    get:
+      tags: [Admin]
+      summary: Search admin data
+      operationId: searchAdminData
+      responses:
+        '200':
+          description: Search results returned
+  /admin/staff/list:
+    get:
+      tags: [Admin]
+      summary: List staff
+      operationId: listStaff
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Staff list returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/staff/options:
+    get:
+      tags: [Admin]
+      summary: Get staff assignment options
+      operationId: getStaffOptions
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Staff options returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/staff/create:
+    post:
+      tags: [Admin]
+      summary: Create a staff member
+      operationId: createStaff
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          description: Staff member created
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/staff/update:
+    put:
+      tags: [Admin]
+      summary: Update a staff member
+      operationId: updateStaff
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Staff member updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /admin/treks/list:
+    get:
+      tags: [Admin]
+      summary: List treks
+      operationId: listAdminTreks
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Trek list returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/treks/create:
+    post:
+      tags: [Admin]
+      summary: Create a trek
+      operationId: createTrek
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrekRequest'
+      responses:
+        '201':
+          description: Trek created
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/treks/update:
+    put:
+      tags: [Admin]
+      summary: Update a trek
+      operationId: updateTrek
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrekUpdateRequest'
+      responses:
+        '200':
+          description: Trek updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Completed treks cannot be changed
+  /admin/treks/delete:
+    delete:
+      tags: [Admin]
+      summary: Delete a trek
+      operationId: deleteTrek
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [trek_id]
+              properties:
+                trek_id:
+                  type: integer
+      responses:
+        '200':
+          description: Trek deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /admin/treks/assign:
+    put:
+      tags: [Admin]
+      summary: Assign or unassign staff to a trek
+      operationId: assignStaffToTrek
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [trek_id]
+              properties:
+                trek_id:
+                  type: integer
+                staff_id:
+                  type: integer
+                  nullable: true
+      responses:
+        '200':
+          description: Trek assignment updated
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Completed treks or inactive staff cannot be assigned
+  /admin/users/history:
+    get:
+      tags: [Admin]
+      summary: Get a user's booking history
+      operationId: getUserHistory
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User history returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/users/list:
+    get:
+      tags: [Admin]
+      summary: List users
+      operationId: listUsers
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User list returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/users/detail:
+    get:
+      tags: [Admin]
+      summary: Get user details
+      operationId: getUserDetail
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User details returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /admin/accounts/moderate:
+    patch:
+      tags: [Admin]
+      summary: Moderate an account
+      operationId: moderateAccount
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Account moderation updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /staff/bookings/complete:
+    patch:
+      tags: [Staff]
+      summary: Complete a booking
+      operationId: completeBooking
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Booking completed
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /staff/treks/complete_trek:
+    patch:
+      tags: [Staff]
+      summary: Complete a trek
+      operationId: completeTrek
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Trek completed
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /staff/participants:
+    post:
+      tags: [Staff]
+      summary: Get participants for a trek
+      operationId: getTrekParticipants
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Participants returned
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /staff/slots:
+    patch:
+      tags: [Staff]
+      summary: Update trek slots
+      operationId: updateTrekSlots
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Trek slots updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /staff/dashboard:
+    get:
+      tags: [Staff]
+      summary: Get the staff dashboard
+      operationId: getStaffDashboard
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dashboard data returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /staff/login:
+    post:
+      tags: [Authentication]
+      summary: Log in as staff
+      operationId: staffLogin
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/TokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /staff/logout:
+    post:
+      tags: [Authentication]
+      summary: Log out staff
+      description: Requires a refresh token as a bearer token.
+      operationId: staffLogout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Staff member logged out
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /staff/status:
+    patch:
+      tags: [Staff]
+      summary: Update trek status
+      operationId: updateTrekStatus
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Trek status updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /refresh:
+    post:
+      tags: [Authentication]
+      summary: Refresh access and refresh tokens
+      description: Requires a refresh token as a bearer token.
+      operationId: refreshTokens
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          $ref: '#/components/responses/TokenResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /user/treks:
+    get:
+      tags: [User]
+      summary: List available treks
+      operationId: listAvailableTreks
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Available trek list returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /user/bookings/create:
+    post:
+      tags: [User]
+      summary: Book a trek
+      operationId: createBooking
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '201':
+          description: Booking created
+        '200':
+          description: Booking request processed
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /user/bookings/cancel:
+    patch:
+      tags: [User]
+      summary: Cancel a booking
+      operationId: cancelBooking
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Booking cancelled
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /user/history/export:
+    post:
+      tags: [User]
+      summary: Request a history export
+      operationId: requestHistoryExport
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '202':
+          description: Export request accepted
+        '200':
+          description: Export request processed
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /user/history/export/status:
+    post:
+      tags: [User]
+      summary: Check history export status
+      operationId: getHistoryExportStatus
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Export status returned
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /user/history/export/download:
+    post:
+      tags: [User]
+      summary: Download a history export
+      operationId: downloadHistoryExport
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Export file returned
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /user/register:
+    post:
+      tags: [Authentication]
+      summary: Register a user account
+      operationId: registerUser
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User registered
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Username or email already exists
+  /user/profile:
+    put:
+      tags: [User]
+      summary: Update the current user's profile
+      operationId: updateUserProfile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericRequest'
+      responses:
+        '200':
+          description: Profile updated
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /user/dashboard:
+    get:
+      tags: [User]
+      summary: Get the user dashboard
+      operationId: getUserDashboard
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dashboard data returned
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /user/login:
+    post:
+      tags: [Authentication]
+      summary: Log in as a trekking user
+      operationId: userLogin
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/TokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /user/logout:
+    post:
+      tags: [Authentication]
+      summary: Log out a user
+      description: Requires a refresh token as a bearer token.
+      operationId: userLogout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User logged out
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+    RegisterRequest:
+      type: object
+      required: [name, username, email, password]
+      properties:
+        name:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          nullable: true
+        password:
+          type: string
+          format: password
+    TrekRequest:
+      type: object
+      description: Trek fields passed to the trek creation endpoint.
+      required: [name, location, start_date, end_date, difficulty, status]
+      properties:
+        name:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+        duration_days:
+          type: integer
+        total_slots:
+          type: integer
+        available_slots:
+          type: integer
+        price:
+          type: number
+          description: Trek price in Indian Rupees (INR)
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        difficulty:
+          type: string
+        status:
+          type: string
+    TrekUpdateRequest:
+      type: object
+      required: [trek_id]
+      properties:
+        trek_id:
+          type: integer
+        name:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+        duration_days:
+          type: integer
+        total_slots:
+          type: integer
+        available_slots:
+          type: integer
+        price:
+          type: number
+          description: Trek price in Indian Rupees (INR)
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        difficulty:
+          type: string
+        status:
+          type: string
+    GenericRequest:
+      type: object
+      description: JSON request fields accepted by this endpoint.
+      additionalProperties: true
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+    TokenResponse:
+      type: object
+      required: [access_token, refresh_token, role]
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        role:
+          type: string
+  responses:
+    TokenResponse:
+      description: Authentication tokens and account role
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/TokenResponse'
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Authentication is required or the token is invalid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: The account or role is not permitted to perform this action
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Requested resource was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

@@ -1,0 +1,13 @@
+Flask
+Flask-Cors
+Flask-JWT-Extended
+Flask-Marshmallow
+Flask-SQLAlchemy
+Flask-WTF
+celery
+email-validator
+marshmallow
+marshmallow-sqlalchemy
+redis
+reportlab
+zxcvbn
